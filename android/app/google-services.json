@@ -1,0 +1,78 @@
+{
+  "project_info": {
+    "project_number": "532398486496",
+    "project_id": "meubr2",
+    "storage_bucket": "meubr2.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:532398486496:android:a5dd0e2ec437033563f185",
+        "android_client_info": {
+          "package_name": "com.mycompany.meubr3"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "532398486496-km5eng3u0en099bdmdna6ek830i7dfrb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mycompany.meubr3",
+            "certificate_hash": "fd3e574bf5bc9ef73350a1f9812a5be366671fe4"
+          }
+        },
+        {
+          "client_id": "532398486496-o81kkrpd1oe6u6436mtupnql1rmld2j0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mycompany.meubr3",
+            "certificate_hash": "372b85d696dd107265608692bc03840e91f799c9"
+          }
+        },
+        {
+          "client_id": "532398486496-pqh30fnvdsir3k8qc89thli7bhb774mj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mycompany.meubr3",
+            "certificate_hash": "35050f8b339dc5810d527838f2b00d4c3ced00b0"
+          }
+        },
+        {
+          "client_id": "532398486496-qf6bc90a10o5b4v303fg4d1f9kv3tp8f.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mycompany.meubr3",
+            "certificate_hash": "9bbb3186b2189ef16d8f272bdab59362c395cbb4"
+          }
+        },
+        {
+          "client_id": "532398486496-oqt714vh4ldgedfjrr3ffqqpuef16trk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCYvXCDAkBTM_zsq_piAKowKgIRw8Jyv0M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "532398486496-oqt714vh4ldgedfjrr3ffqqpuef16trk.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "532398486496-1v5u5fdfuo9jbvhkk5lpihj7eqs07ppt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mycompany.meubr3"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

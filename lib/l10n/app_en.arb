@@ -1,0 +1,14 @@
+{
+  "@@locale": "en",
+  "appTitle": "meuBR",
+  "welcomeTitle": "Welcome to meuBR",
+  "welcomeSubtitle": "meuBR connects you with businesses, events, and opportunities from the Brazilian community in your area.",
+  "chooseLanguage": "Choose language",
+  "chooseRegion": "Choose your region",
+  "chooseRegionDescription": "Select a region to see listings, events, and highlights near you.",
+  "regionCanChangeLater": "You can change this region later in app settings.",
+  "continueButton": "Continue",
+  "saving": "Saving...",
+  "languagePortuguese": "Portuguese",
+  "languageEnglish": "English"
+}

@@ -1,0 +1,315 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isPrimaryAdminEmail() {
+      return isSignedIn()
+        && request.auth.token.email == 'meu.br.au.23@gmail.com';
+    }
+
+    function isAdminByFlag() {
+      return isSignedIn()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+
+    function isAdmin() {
+      return isPrimaryAdminEmail() || isAdminByFlag();
+    }
+
+    function isOwnerByRef(fieldName) {
+      return isSignedIn()
+        && resource.data[fieldName] == /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function isCurrentUserRef(ref) {
+      return isSignedIn()
+        && ref == /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    match /Eventos/{document} {
+      allow create: if request.resource.data.userRef == /databases/$(database)/documents/users/$(request.auth.uid);
+      allow read: if true;
+      allow write: if isOwnerByRef('userRef') || isAdmin();
+      allow delete: if isOwnerByRef('userRef') || isAdmin();
+    }
+
+    match /users/{document} {
+      allow create: if request.auth.uid == document;
+      allow read: if request.auth.uid == document;
+      allow write: if request.auth.uid == document;
+      allow delete: if request.auth.uid == document;
+    }
+
+    match /users/{document}/favorites/{favoriteId} {
+      allow create: if request.auth != null && request.auth.uid == document;
+      allow read: if request.auth != null && request.auth.uid == document;
+      allow write: if request.auth != null && request.auth.uid == document;
+      allow delete: if request.auth != null && request.auth.uid == document;
+    }
+
+    match /users/{document}/event_reminders/{reminderId} {
+      allow create: if request.auth != null && request.auth.uid == document;
+      allow read: if request.auth != null && request.auth.uid == document;
+      allow write: if request.auth != null && request.auth.uid == document;
+      allow delete: if request.auth != null && request.auth.uid == document;
+    }
+
+    match /users/{document}/update_notifications/{notificationId} {
+      allow create: if request.auth != null && request.auth.uid == document;
+      allow read: if request.auth != null && request.auth.uid == document;
+      allow write: if request.auth != null && request.auth.uid == document;
+      allow delete: if request.auth != null && request.auth.uid == document;
+    }
+
+    match /Profissionais/{document} {
+      allow create: if request.resource.data.userref == /databases/$(database)/documents/users/$(request.auth.uid);
+      allow read: if true;
+      allow write: if isOwnerByRef('userref') || isAdmin();
+      allow delete: if isOwnerByRef('userref') || isAdmin();
+    }
+
+    match /banner/{document} {
+      allow create: if request.resource.data.userref == /databases/$(database)/documents/users/$(request.auth.uid);
+      allow read: if true;
+      allow write: if false;
+      allow delete: if resource.data.userref == /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    match /banner/{parent}/banner1/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if false;
+      allow delete: if false;
+    }
+
+    match /{path=**}/banner1/{document} {
+      allow read: if true;
+    }
+
+
+    match /banner/{parent}/banner2/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if false;
+      allow delete: if false;
+    }
+
+    match /{path=**}/banner2/{document} {
+      allow read: if true;
+    }
+
+
+    match /banner/{parent}/banner3/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if false;
+      allow delete: if false;
+    }
+
+    match /{path=**}/banner3/{document} {
+      allow read: if true;
+    }
+
+
+    match /banner/{parent}/banner4/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if false;
+      allow delete: if false;
+    }
+
+    match /{path=**}/banner4/{document} {
+      allow read: if true;
+    }
+
+
+    match /banner/{parent}/Comida/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if false;
+      allow delete: if false;
+    }
+
+    match /{path=**}/Comida/{document} {
+      allow read: if true;
+    }
+
+
+    match /banner/{parent}/beleza/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if false;
+      allow delete: if false;
+    }
+
+    match /{path=**}/beleza/{document} {
+      allow read: if true;
+    }
+
+
+    match /banner/{parent}/bemestar/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if false;
+      allow delete: if false;
+    }
+
+    match /{path=**}/bemestar/{document} {
+      allow read: if true;
+    }
+
+
+    match /banner/{parent}/cursos/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if false;
+      allow delete: if false;
+    }
+
+    match /{path=**}/cursos/{document} {
+      allow read: if true;
+    }
+
+
+    match /banner/{parent}/outros/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if false;
+      allow delete: if false;
+    }
+
+    match /{path=**}/outros/{document} {
+      allow read: if true;
+    }
+
+
+    match /Assinaturas/{document} {
+      allow create: if isCurrentUserRef(request.resource.data.userRef) || isAdmin();
+      allow read: if isAdmin()
+        || (
+          isSignedIn()
+          && resource.data.userRef == /databases/$(database)/documents/users/$(request.auth.uid)
+        );
+      allow update: if isAdmin()
+        || (
+          isSignedIn()
+          && resource.data.userRef == /databases/$(database)/documents/users/$(request.auth.uid)
+          && request.resource.data.userRef == resource.data.userRef
+        );
+      allow delete: if isAdmin();
+    }
+
+    match /ComprasUsuario/{document} {
+      allow create: if request.resource.data.userRef == /databases/$(database)/documents/users/$(request.auth.uid);
+      allow read: if resource.data.userRef == /databases/$(database)/documents/users/$(request.auth.uid);
+      allow write: if resource.data.userRef == /databases/$(database)/documents/users/$(request.auth.uid);
+      allow delete: if resource.data.userRef == /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    match /admin_requests/{document} {
+      allow create: if request.auth != null
+        && request.resource.data.userRef == /databases/$(database)/documents/users/$(request.auth.uid);
+      allow read: if
+        (
+          isSignedIn()
+          && resource.data.userRef == /databases/$(database)/documents/users/$(request.auth.uid)
+        )
+        || (
+          // Banner da homepage precisa ser público para usuários não autenticados.
+          // Isso evita erro de permissão em consultas do topo da home.
+          resource.data.type == 'highlight_banner'
+          || resource.data.type == 'highlight_normal'
+          || (
+            resource.data.type == 'highlight_request'
+            && (
+              resource.data.highlightType == 'banner'
+              || resource.data.highlightType == 'normal'
+            )
+          )
+        )
+        || isAdmin();
+      allow update: if isAdmin()
+        || (
+          isSignedIn()
+          && resource.data.userRef == /databases/$(database)/documents/users/$(request.auth.uid)
+          && request.resource.data.diff(resource.data).changedKeys().hasOnly([
+            'seenByUser',
+            'userSeenAt',
+          ])
+          && request.resource.data.seenByUser == true
+        );
+      allow write: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /updates/{document} {
+      allow read: if true;
+      allow create: if isSignedIn()
+        && request.resource.data.createdByUid == request.auth.uid;
+      allow update, delete: if isAdmin()
+        || (
+          isSignedIn()
+          && resource.data.createdByUid == request.auth.uid
+        );
+    }
+
+    match /support_requests/{document} {
+      allow create: if isSignedIn()
+        && request.resource.data.userRef == /databases/$(database)/documents/users/$(request.auth.uid)
+        && request.resource.data.status in ['open', 'pending']
+        && request.resource.data.readByAdmin == false;
+      allow read: if isAdmin()
+        || (
+          isSignedIn()
+          && resource.data.userRef == /databases/$(database)/documents/users/$(request.auth.uid)
+        );
+      allow update: if isAdmin()
+        || (
+          isSignedIn()
+          && resource.data.userRef == /databases/$(database)/documents/users/$(request.auth.uid)
+          && request.resource.data.diff(resource.data).changedKeys().hasOnly([
+            'updatedAt',
+            'status',
+            'hasUnreadReply',
+            'hasNewAdminReply',
+            'resolvedByUser',
+            'resolvedAt',
+            'lastMessageText',
+            'lastMessageBy',
+            'lastMessageAt',
+            'message'
+          ])
+        );
+      allow delete: if isAdmin();
+
+      match /messages/{messageId} {
+        allow read: if isAdmin()
+          || (
+            isSignedIn()
+            && get(/databases/$(database)/documents/support_requests/$(document)).data.userRef
+                == /databases/$(database)/documents/users/$(request.auth.uid)
+          );
+
+        allow create: if isAdmin()
+          || (
+            isSignedIn()
+            && getAfter(/databases/$(database)/documents/support_requests/$(document)).data.userRef
+                == /databases/$(database)/documents/users/$(request.auth.uid)
+            && request.resource.data.sender == 'user'
+          );
+
+        allow update, delete: if false;
+      }
+    }
+
+    match /Produto/{document} {
+      allow create: if false;
+      allow read: if true;
+      allow write: if false;
+      allow delete: if false;
+    }
+  }
+}

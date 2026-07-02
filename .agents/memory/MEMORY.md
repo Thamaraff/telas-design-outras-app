@@ -1,0 +1,3 @@
+- [Flutter 3.32.0 API Compatibility](flutter-3.32-compat.md) — patches needed for SwitchListTile.adaptive/DropdownButtonFormField when Nix Flutter is 3.32 but project targets 3.35+
+- [Flutter Web DDC Replit Proxy Fix](flutter-web-profile-mode.md) — DDC debug mode (requirejs) silently fails through Replit proxy; use --profile to compile single main.dart.js
+- [mockup-sandbox asset paths](mockup-sandbox-asset-paths.md) — reference public/ files via import.meta.env.BASE_URL, never hardcode /__mockup/.

@@ -1,0 +1,41 @@
+:root {
+  --mb-forest: #0E4733;
+  --mb-forest-deep: #0A3527;
+  --mb-forest-700: #14583E;
+  --mb-gold: #D6A43A;
+  --mb-gold-soft: #E8C77A;
+  --mb-cream: #FAF6EC;
+  --mb-cream-2: #F4EFE2;
+  --mb-card: #FFFFFF;
+  --mb-ink: #16231C;
+  --mb-slate: #5E6B62;
+  --mb-line: #E7E1D2;
+  --mb-chip: #F3EFE3;
+  --mb-font-display: "Lato", system-ui, sans-serif;
+  --mb-font-sans: "Noto Sans", system-ui, sans-serif;
+}
+
+.mb-font-display { font-family: var(--mb-font-display); }
+.mb-font-sans { font-family: var(--mb-font-sans); }
+
+@keyframes mbFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mbFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes mbPin {
+  0% { opacity: 0; transform: translateY(-6px) scale(0.6); }
+  60% { opacity: 1; transform: translateY(2px) scale(1.08); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.mb-anim-1 { animation: mbFadeUp .6s cubic-bezier(.22,.61,.36,1) both; }
+.mb-anim-2 { animation: mbFadeUp .6s cubic-bezier(.22,.61,.36,1) .08s both; }
+.mb-anim-3 { animation: mbFadeUp .6s cubic-bezier(.22,.61,.36,1) .16s both; }
+.mb-anim-4 { animation: mbFadeUp .6s cubic-bezier(.22,.61,.36,1) .24s both; }
+.mb-anim-5 { animation: mbFadeUp .6s cubic-bezier(.22,.61,.36,1) .32s both; }
+
+.mb-scroll::-webkit-scrollbar { width: 0; height: 0; }
+.mb-scroll { scrollbar-width: none; }
